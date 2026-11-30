@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="nav-prev" content="behavioral-games.html">
+  <meta name="nav-next" content="problem-sets-answer-key.html">
+  <title>Final Practice | ECON 416</title>
+
+  <!-- KaTeX CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/beamer-theme.css">
+
+    <!-- Google Analytics -->
+    <script async src="/E416/js/ga.js"></script>
+  <style>
+    /* Flip card (as in E510 midterm-02-practice.html): each question is a block whose
+       back carries its answer. Clicking the card turns it over, and its height follows
+       whichever face is showing (set in the script at the bottom). The body uses
+       .flip-body, not .block-body, so the "?" flip of js/scroll-animations.js leaves
+       these blocks alone. */
+    .flip-card { perspective: 1200px; cursor: pointer; margin: 0.75rem 0 1rem; }
+    .flip-card:focus:not(:focus-visible) { outline: none; }
+    .flip-inner { position: relative; transform-style: preserve-3d; transition: transform 0.6s ease, height 0.4s ease; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-front { position: relative; }
+    .flip-back { position: absolute; top: 0; left: 0; width: 100%; transform: rotateY(180deg); }
+    .flip-card .block { width: 100%; margin: 0; }
+    .flip-body { background: #fff8e1; color: #000000; padding: 1rem; }
+    .flip-body > :last-child { margin-bottom: 0; }
+    /* Lettered options (as in the E510 theme): <ol type="a"> */
+    ol[type="a"] > li::before { content: counter(beamer-enum, lower-alpha); }
+    /* Source of each problem, short form; full entries in the References frame. */
+    .mp-cite { margin: 0.75rem 0 0; text-align: right; color: var(--text-muted); font-size: 0.85em; }
+    .mp-refs li { margin-bottom: 0.75rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Section Header -->
+  <section class="section-header" id="final-practice">
+    <div class="section-title-box">
+      <h1>Final Practice</h1>
+      <h2>Click on a question to reveal its answer.</h2>
+    </div>
+
+    <!-- Table of Contents -->
+    <nav style="margin-top: 2rem; text-align: left; background: #eee; padding: 1rem; border-radius: 8px; font-size: 0.9rem;">
+      <a href="#practice-decoy" style="margin-left: 1rem;">1. Decoy Effect</a>
+      <a href="#practice-lotteries" style="margin-left: 1rem;">2. Risk Attitude</a>
+      <a href="#practice-mental-accounting" style="margin-left: 1rem;">3. Mental Accounting</a>
+      <a href="#practice-value-function" style="margin-left: 1rem;">4. Value Function</a>
+      <br>
+      <a href="#practice-credit-cards" style="margin-left: 1rem;">5. Credit Cards</a>
+      <a href="#practice-discount-model" style="margin-left: 1rem;">6. Discount Model</a>
+      <a href="#practice-present-bias" style="margin-left: 1rem;">7. Present Bias</a>
+      <a href="#practice-two-games" style="margin-left: 1rem;">8. Two Games</a>
+      <br>
+      <a href="#practice-altruism" style="margin-left: 1rem;">9. Altruism</a>
+      <a href="#practice-inequity-ultimatum" style="margin-left: 1rem;">10. Inequity Aversion</a>
+      <a href="#practice-public-good" style="margin-left: 1rem;">11. Public Good</a>
+      <a href="#practice-two-by-two" style="margin-left: 1rem;">12. 2&times;2 Game</a>
+      <br>
+      <a href="#practice-centipede" style="margin-left: 1rem;">13. Centipede Game</a>
+      <a href="#practice-level-k" style="margin-left: 1rem;">14. Level k</a>
+      <a href="#practice-references" style="margin-left: 1rem;">15. References</a>
+    </nav>
+  </section>
+
+  <!-- Problem 1: Decoy Effect -->
+  <section class="frame" id="practice-decoy">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Behavioral Choice Under Certainty</h2>
+      <p class="frame-subtitle">Problem 1: Decoy Effect</p>
+    </div>
+    <div class="frame-content">
+      <p>Suppose that alternative A generates a flow of utility over time equal to $A=(0,0,10)$ and alternative B generates a flow equal to $B=(0,6,0)$.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question</div>
+              <div class="flip-body">
+                  Give an example of a decoy that you could use to try to induce someone to choose A over B. Make sure to explain why this decoy might work.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer</div>
+              <div class="flip-body">
+                  <p>Any option that A beats but B does not, for example $D=(0,0,9)$.</p><ul><li>A dominates D: it pays as much in every period and more in period 3.</li><li>B does not dominate D: it pays less in period 3.</li></ul><p>The decoy is hardly ever chosen, but next to it A looks like the clear winner, so adding D shifts choices from B to A. See <a href="behavioral-choice-certainty.html">Decoy Effect</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final FALL 20, Question 6</p>
+    </div>
+  </section>
+  <!-- Problem 2: Expected Utility and Risk Attitude -->
+  <section class="frame" id="practice-lotteries">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Choice Under Uncertainty</h2>
+      <p class="frame-subtitle">Problem 2: Expected Utility and Risk Attitude</p>
+    </div>
+    <div class="frame-content">
+      <p>Lottery 1 pays $\$64$ with probability $\frac{5}{12}$ and $\$100$ with probability $\frac{7}{12}$. Lottery 2 pays $\$64$ with probability $\frac{5}{24}$, $\$100$ with probability $\frac{7}{24}$, $\$49$ with probability $\frac14$ and $\$121$ with probability $\frac14$.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  Consider an individual with utility for money $u(x)=\sqrt{x}$. Which lottery will he or she choose?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <p>Lottery 1:</p>$$\begin{aligned}\E u(L_1)&amp;=\tfrac{5}{12}\cdot 8+\tfrac{7}{12}\cdot 10=\tfrac{110}{12}\approx 9.17,\\ \E u(L_2)&amp;=\tfrac{5}{24}\cdot 8+\tfrac{7}{24}\cdot 10+\tfrac14\cdot 7+\tfrac14\cdot 11=\tfrac{218}{24}\approx 9.08.\end{aligned}$$<p>Both lotteries have the same expected value, $\$85$, so the choice comes down to the attitude toward risk.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  Does that utility correspond to risk-neutral, risk-loving or risk-averse behavior? Please explain.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>Risk averse: $u^{\prime\prime}(x)=-\frac14\,x^{-3/2}\lt 0$, so $u$ is concave. Lottery 2 is riskier: half of the time it plays Lottery 1, and the other half it pays $\$49$ or $\$121$ with equal chances, around the same mean of $\$85$. With equal expected values, a risk-averse individual prefers the less risky lottery. See <a href="choice-under-uncertainty.html">Choice Under Uncertainty</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Adapted from Final FALL 20, Questions 4 and 5</p>
+    </div>
+  </section>
+  <!-- Problem 3: Mental Accounting -->
+  <section class="frame" id="practice-mental-accounting">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Mental Accounting</h2>
+      <p class="frame-subtitle">Problem 3: Mental Accounting</p>
+    </div>
+    <div class="frame-content">
+      <p>Answer according to Thaler&rsquo;s article on mental accounting.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  What is mental accounting?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <p>The set of cognitive operations that people use to organize, evaluate and keep track of financial activities. Its three components: how outcomes are perceived and decisions evaluated, how activities are assigned to accounts, and how often accounts are evaluated. See <a href="mental-accounting.html">Mental Accounting</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  What is fungibility of money, and how does mental accounting violate it?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>Money is fungible when every dollar is a perfect substitute for any other: where it came from, or which account it sits in, should not matter.</p><p>Mental accounting labels money (regular income versus windfalls, budget categories, the &ldquo;Swiss lecture&rdquo; account), and money in one account is not spent like money in another. Example: a windfall is spent freely, while the same amount of salary would have been saved.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 3</div>
+              <div class="flip-body">
+                  How can mental accounting be beneficial to individuals with low self-control? Please provide an example.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 3</div>
+              <div class="flip-body">
+                  <p>Accounts and budgets work as self-imposed rules: money labeled as off-limits is harder to spend on impulse.</p><p>Example: moving part of each paycheck into a retirement account and treating it as untouchable, or a fixed weekly budget for eating out.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final SPRING 19, Question 2</p>
+    </div>
+  </section>
+  <!-- Problem 4: Thalers Value Function -->
+  <section class="frame" id="practice-value-function">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Mental Accounting</h2>
+      <p class="frame-subtitle">Problem 4: Thaler&rsquo;s Value Function</p>
+    </div>
+    <div class="frame-content">
+      <p>Let $v$ be a valuation function that satisfies all the assumptions in Thaler&rsquo;s article &lsquo;Mental Accounting&rsquo;. What can you say about the following expressions?</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  <ol type="a"><li>$v(x)$ and $v(y)$ when $x\gt y$.</li><li>$v(x)$ and $-v(-x)$ when $x\gt 0$.</li><li>$v^{\prime\prime}(x)$ when $x\gt 0$.</li><li>$v^{\prime\prime}(x)$ when $x\lt 0$.</li></ol>
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <ol type="a"><li>$v(x)\gt v(y)$: more is better.</li><li>$-v(-x)\gt v(x)$: loss aversion, a loss hurts more than an equal gain pleases.</li><li>$v^{\prime\prime}(x)\lt 0$: concave over gains.</li><li>$v^{\prime\prime}(x)\gt 0$: convex over losses.</li></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  <ol type="a" start="5"><li>$v(x+y)$ and $v(x)+v(y)$ when $x\gt 0$ and $y\gt 0$.</li><li>$v(x+y)$ and $v(x)+v(y)$ when $x\lt 0$ and $y\lt 0$.</li><li>$v(x+y)$ and $v(x)+v(y)$ when $x\gt 0$, $y\lt 0$ and $x+y\gt 0$.</li><li>$v(x+y)$ and $v(x)+v(y)$ when $x\gt 0$, $y\lt 0$ and $x+y\lt 0$.</li></ol>
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <ol type="a" start="5"><li>$v(x+y)\lt v(x)+v(y)$, by concavity over gains and $v(0)=0$.</li><li>$v(x+y)\gt v(x)+v(y)$, by convexity over losses.</li><li>$v(x+y)\gt v(x)+v(y)$. With $y=-\ell$: concavity gives $v(x)-v(x-\ell)\le v(\ell)$, and loss aversion gives $v(\ell)\lt -v(-\ell)$, so $v(x)+v(-\ell)\lt v(x-\ell)$.</li><li>Either sign. A small gain next to a large loss: $v(x)+v(y)\gt v(x+y)$, since $v$ is steepest at the origin. Otherwise $v(x+y)\gt v(x)+v(y)$.</li></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 3</div>
+              <div class="flip-body">
+                  For items (e), (f), (g) and (h) above, relate your answers to the hedonic editing hypothesis.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 3</div>
+              <div class="flip-body">
+                  <p>Hedonic editing: outcomes are framed to look best, $\nu(x,y)=\max\left(v(x)+v(y),\,v(x+y)\right)$.</p><ul><li>(e) Segregate gains.</li><li>(f) Integrate losses.</li><li>(g) Integrate smaller losses with larger gains.</li><li>(h) Segregate small gains (silver linings) from larger losses.</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 4</div>
+              <div class="flip-body">
+                  Explain in which situation/case in Thaler&rsquo;s experiment the hedonic editing hypothesis failed. Please find a real-life example to illustrate that case.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 4</div>
+              <div class="flip-body">
+                  <p>Two losses. Hedonic editing says to integrate losses, so suffering both on the same day should hurt less; yet subjects thought that someone who had the two losses a week or two apart would be happier. A first loss seems to make people more sensitive to the next one, not less.</p><p>Example: a parking ticket and a large dentist bill. Most people would rather not get both on the same day.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final SPRING 20, Questions 1 and 3</p>
+    </div>
+  </section>
+  <!-- Problem 5: Exponential Discounting -->
+  <section class="frame" id="practice-credit-cards">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Intertemporal Choice</h2>
+      <p class="frame-subtitle">Problem 5: Exponential Discounting</p>
+    </div>
+    <div class="frame-content">
+      <p>The current time period is $t=0$. At $t=1$ Bob needs to pay some bills worth $\$1000$, but he does not have those funds at $t=1$. He considers obtaining a credit card. A credit card has a one-time enrollment fee that Bob must pay at $t=0$. At $t=2$, Bob must also pay the principal plus the interest on the principal. Bob has funds to pay for the enrollment fee at $t=0$ and the principal plus interest at $t=2$. EZcredit has a fee of $\$60$ and an interest rate of $20\%$; MoneyNow has a fee of $\$10$ and an interest rate of $40\%$. Let $c_t$ be the cost of using a credit card in period $t$.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  Find $(c_0,c_1,c_2)$ for EZcredit and for MoneyNow.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <p>The card pays the bills at $t=1$, so Bob pays nothing then.</p><ul><li>EZcredit: $(60,\ 0,\ 1200)$.</li><li>MoneyNow: $(10,\ 0,\ 1400)$.</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  Assume Bob uses exponential discounting. Write down, as an interval, the range of values of $\delta$ (the discount factor) such that Bob chooses MoneyNow instead of EZcredit.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>MoneyNow costs less in present value when</p>$$10+1400\,\delta^2\lt 60+1200\,\delta^2\iff 200\,\delta^2\lt 50\iff\delta^2\lt\tfrac14\iff\delta\lt\tfrac12.$$<p>So $\delta\in\left(0,\tfrac12\right)$: an impatient Bob prefers the smaller fee now, despite the higher interest later.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Adapted from Final FALL 20, Question 1</p>
+    </div>
+  </section>
+  <!-- Problem 6: A General Discount Model -->
+  <section class="frame" id="practice-discount-model">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Intertemporal Choice</h2>
+      <p class="frame-subtitle">Problem 6: A General Discount Model</p>
+    </div>
+    <div class="frame-content">
+      <p>Consider the discount factor $D(t)=a_0\cdot a_1\cdot\ldots\cdot a_t$, with $a_0=1$ and, for $k=1,2,\ldots,t$, the number $a_k$ in the interval $(0,1]$. The present utility of $u$ units of utility in period $t$ is $D(t)\cdot u$. Let $(u,t)$ denote a choice that delivers utility $u$ at period $t$ and zero utility in other periods.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  To which model of discounting does the special case $a_1=a_2=\ldots=a_t\lt 1$ correspond? And the case $a_2=a_3=\ldots=a_t\lt 1$ with $a_1\lt a_2$? Please explain.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <ul><li>Exponential discounting: with $a_k=\delta$ for every $k$, $D(t)=\delta^t$.</li><li>Quasi-hyperbolic discounting, the $(\beta,\delta)$-model: with $\delta=a_2$ and $\beta=a_1/a_2\lt 1$, $D(1)=a_1=\beta\delta$ and $D(t)=a_1\,\delta^{t-1}=\beta\,\delta^t$.</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  Let $a_1=\frac12$, $a_2=\frac23$ and $a_3=\frac34$. What is the preferred alternative: (a) $(u=1,t=2)$ or $(u=2,t=3)$? (b) $(u=1,t=1)$ or $(u=2,t=2)$? (c) $(u=1,t=0)$ or $(u=2,t=1)$?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>$D(0)=1$, $D(1)=\frac12$, $D(2)=\frac13$, $D(3)=\frac14$: that is, $D(t)=\frac{1}{1+t}$.</p><ol type="a"><li>$\frac13\cdot 1$ against $\frac14\cdot 2=\frac12$: $(u=2,t=3)$.</li><li>$\frac12\cdot 1$ against $\frac13\cdot 2=\frac23$: $(u=2,t=2)$.</li><li>$1\cdot 1$ against $\frac12\cdot 2=1$: indifferent.</li></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 3</div>
+              <div class="flip-body">
+                  (d) Does this discounting guarantee dynamically consistent choices? Why or why not? (e) Can you find values for $\beta$ and $\delta$ such that the $(\beta,\delta)$-model generates the same choices as in parts (a), (b) and (c)?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 3</div>
+              <div class="flip-body">
+                  <p>(d) No. At $t=0$ she strictly prefers $(u=2,t=2)$ to $(u=1,t=1)$, by (b). At $t=1$ the same choice is $1$ now against $2$ one period later, worth $D(1)\cdot 2=1$: now she is indifferent. The ratio $D(t+1)/D(t)=a_{t+1}$ changes with $t$.</p><p>(e) Yes. With $D(t)=\beta\delta^t$, (a) compares $\beta\delta^2$ with $2\beta\delta^3$ and (b) compares $\beta\delta$ with $2\beta\delta^2$: both favor the later option when $\delta\gt\frac12$. (c) compares $1$ with $2\beta\delta$: a tie when $\beta\delta=\frac12$. For example, $\delta=\frac34$ and $\beta=\frac23$.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final FALL 19, Question 2 (as numbered in the PDF)</p>
+    </div>
+  </section>
+  <!-- Problem 7: Present Bias and the Ratio D(t+1)/D(t) -->
+  <section class="frame" id="practice-present-bias">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Intertemporal Choice</h2>
+      <p class="frame-subtitle">Problem 7: Present Bias and the Ratio $D(t+1)/D(t)$</p>
+    </div>
+    <div class="frame-content">
+      <p>Let $D(t)$ denote the discount factor that is applied to the utility received in period $t$.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  Is the ratio $D(t+1)/D(t)$ constant, increasing in $t$, or decreasing in $t$ for (a) exponential discounting, (b) quasi-hyperbolic discounting (the $(\beta,\delta)$-model), (c) hyperbolic discounting (the $(\alpha,\gamma)$-model)?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <ol type="a"><li>Constant: $D(t+1)/D(t)=\delta$.</li><li>Weakly increasing: $D(1)/D(0)=\beta\delta$, then $D(t+1)/D(t)=\delta\ge\beta\delta$ for $t\ge 1$.</li><li>Increasing: with $D(t)=(1+\alpha t)^{-\gamma/\alpha}$,$$\frac{D(t+1)}{D(t)}=\left(\frac{1+\alpha t}{1+\alpha(t+1)}\right)^{\gamma/\alpha},$$which rises toward 1. For example, $\alpha=\gamma=1$ gives $\frac12,\frac23,\frac34,\ldots$</li></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  Provide an example to illustrate that the existence of a present bias must mean that the ratio $D(t+1)/D(t)$ is increasing or weakly increasing in $t$.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>Take $\beta=\frac12$ and $\delta=0.95$.</p><ul><li>$\$100$ today against $\$110$ tomorrow: $110\cdot\beta\delta\approx 52\lt 100$, so she takes $\$100$ today.</li><li>$\$100$ on day 10 against $\$110$ on day 11: the ratio is $\delta$, and $110\cdot 0.95=104.5\gt 100$, so she waits.</li></ul><p>Impatient about now, patient about later: this needs a smaller ratio near $t=0$ than further out. A constant ratio gives the same answer on both dates.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final FALL 22, Question 5</p>
+    </div>
+  </section>
+  <!-- Problem 8: Ultimatum and Dictatorship Games -->
+  <section class="frame" id="practice-two-games">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Behavioral Game Theory</h2>
+      <p class="frame-subtitle">Problem 8: Ultimatum and Dictatorship Games</p>
+    </div>
+    <div class="frame-content">
+      <p>Without assuming social preferences, describe the following two-player games; be sure to clearly specify the actions available to the players and their payoff functions.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  (a) The ultimatum game. (b) The dictatorship game.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <ol type="a"><li>Player 1 demands a share $x\in[0,1]$ of a pie of size 1. Player 2 sees $x$ and accepts or rejects. Accept: payoffs $(x,\,1-x)$. Reject: $(0,\,0)$.</li><li>Player 1 chooses $x\in[0,1]$ and the payoffs are $(x,\,1-x)$: player 2 has no move.</li></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  (c) Describe the equilibrium in these two models (there is no need to compute or provide proofs). (d) How do these two games differ?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>(c) Ultimatum game, subgame perfect equilibrium: player 2 accepts every demand, since $1-x\ge 0$, and player 1 demands the whole pie, $x=1$. Dictatorship game: player 1 keeps the whole pie, $x=1$.</p><p>(d) In the ultimatum game player 2 can reject, so the fear of rejection may moderate player 1&rsquo;s demand. In the dictatorship game there is no such threat, so whatever player 1 gives away is pure generosity. See <a href="behavioral-games.html">Behavioral Game Theory</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final SPRING 19, Question 3</p>
+    </div>
+  </section>
+  <!-- Problem 9: Ultimatum Game with Altruism -->
+  <section class="frame" id="practice-altruism">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Behavioral Game Theory</h2>
+      <p class="frame-subtitle">Problem 9: Ultimatum Game with Altruism</p>
+    </div>
+    <div class="frame-content">
+      <p>In the ultimatum game, player 1 demands a fraction $x\in[0,1]$ of a pie of size 1, and player 2 accepts or rejects. If the demand is accepted, player 1 gets $x$ and player 2 gets $y=1-x$; if it is rejected, both get $0$. Here players are altruistic, with payoffs $u_1(x,y)=\sqrt{x}+\frac12\sqrt{y}$ and $u_2(x,y)=\frac12\sqrt{x}+\sqrt{y}$.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  (a) For which values of the demand $x$ is &ldquo;accept&rdquo; a best response for player 2? (b) For which values is &ldquo;reject&rdquo; a best response?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <ol type="a"><li>Every $x\in[0,1]$: accepting gives $u_2(x,1-x)=\frac12\sqrt{x}+\sqrt{1-x}\gt 0=u_2(0,0)$.</li><li>None: rejecting is never a best response.</li></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  In a subgame perfect Nash equilibrium, what demand $x$ will player 1 make?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>Player 2 accepts every demand, so player 1 maximizes $u_1(x,1-x)=\sqrt{x}+\frac12\sqrt{1-x}$:</p>$$\frac{1}{2\sqrt{x}}=\frac{1}{4\sqrt{1-x}}\iff\sqrt{x}=2\sqrt{1-x}\iff x=\frac45.$$
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final FALL 22, Question 1</p>
+    </div>
+  </section>
+  <!-- Problem 10: Ultimatum Game with Inequity Aversion -->
+  <section class="frame" id="practice-inequity-ultimatum">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Behavioral Game Theory</h2>
+      <p class="frame-subtitle">Problem 10: Ultimatum Game with Inequity Aversion</p>
+    </div>
+    <div class="frame-content">
+      <p>Consider the ultimatum game with the inequity aversion model of social preferences, with envy coefficient $\alpha$ and guilt coefficient $\beta$.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  Show that regardless of the envy and guilt coefficients, player 2 will always accept the equal division offer.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <p>An equal split has no inequity, so $U_2(\text{accept})=\frac12\gt 0=U_2(\text{reject})$, whatever $\alpha$ and $\beta$.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  For which values of the envy coefficient, $\alpha$, will player 2 reject an offer of $1/3$ of the pie?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>Accepting gives player 2 $\frac13$ while player 1 gets $\frac23$:</p>$$U_2(\text{accept})=\frac13-\alpha\left(\frac23-\frac13\right)=\frac{1-\alpha}{3}.$$<p>Rejecting gives $0$, so she rejects when $\alpha\gt 1$ (indifferent at $\alpha=1$).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 3</div>
+              <div class="flip-body">
+                  For which values of the guilt coefficient, $\beta$, will player 1 offer $1/2$ of the pie?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 3</div>
+              <div class="flip-body">
+                  <p>When $\beta\gt\frac12$. Offering $s\le\frac12$ gives $U_1=(1-s)-\beta(1-2s)=(1-\beta)+(2\beta-1)\,s$, which rises with $s$ exactly when $\beta\gt\frac12$. Offering more than $\frac12$ adds envy and lowers $U_1$. The equal split is always accepted, by the first part. In the lecture&rsquo;s terms: player 1 demands $x=\frac12$ when $\beta\gt\frac12$.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final SPRING 19, Question 5</p>
+    </div>
+  </section>
+  <!-- Problem 11: A Public Good Game -->
+  <section class="frame" id="practice-public-good">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Behavioral Game Theory</h2>
+      <p class="frame-subtitle">Problem 11: A Public Good Game</p>
+    </div>
+    <div class="frame-content">
+      <p>Consider two agents $i=1,2$. Each agent has one unit of a perfectly divisible good and decides on the amount $s_i$ donated towards a public good; the remainder is private consumption. Agent $i$&rsquo;s utility is</p>$$u_i(s_1,s_2)=1-s_i+\frac45\,(s_1+s_2),\qquad i=1,2.$$
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  If agent 2 donates everything, $s_2=1$, what value of $s_1$ maximizes agent 1&rsquo;s payoff?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <p>$u_1=1-s_1+\frac45(s_1+1)=\frac95-\frac15 s_1$ falls with $s_1$, so $s_1=0$.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  What are the values of $s_1$ and $s_2$ in the equilibrium of this game? Is there an alternative choice of $s_1$ and $s_2$ that delivers higher utility to both players?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>$\partial u_i/\partial s_i=-1+\frac45=-\frac15\lt 0$: donating nothing is a dominant strategy, so the equilibrium is $s_1=s_2=0$, with $u_1=u_2=1$.</p><p>Yes: $s_1=s_2=1$ gives each player $\frac45\cdot 2=\frac85\gt 1$. As in the prisoners&rsquo; dilemma, the equilibrium is not Pareto efficient.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 3</div>
+              <div class="flip-body">
+                  Assume the inequity aversion model with $\alpha=\beta=3/4$. Write down the players&rsquo; payoffs assuming that $s_1\gt s_2$.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 3</div>
+              <div class="flip-body">
+                  <p>With $s_1\gt s_2$, player 1 ends up with less: $u_2-u_1=s_1-s_2\gt 0$. Player 1 feels envy, player 2 feels guilt:</p>$$\begin{aligned}U_1&amp;=1-s_1+\tfrac45(s_1+s_2)-\tfrac34(s_1-s_2),\\U_2&amp;=1-s_2+\tfrac45(s_1+s_2)-\tfrac34(s_1-s_2).\end{aligned}$$
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final SPRING 19, Question 4</p>
+    </div>
+  </section>
+  <!-- Problem 12: A 22 Game with Inequity Aversion -->
+  <section class="frame" id="practice-two-by-two">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Behavioral Game Theory</h2>
+      <p class="frame-subtitle">Problem 12: A 2&times;2 Game with Inequity Aversion</p>
+    </div>
+    <div class="frame-content">
+      <p>Consider a two-player game with actions $a$ and $b$, and payoffs $u_1(s,s)=u_2(s,s)=0$ for $s=a,b$; $u_1(b,a)=u_2(a,b)=10$; and $u_2(b,a)=u_1(a,b)=2$.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  Write this game in matrix form, and find all the Nash equilibria.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  $$\begin{array}{c|cc} &amp; a &amp; b\\ \hline a &amp; 0,\,0 &amp; 2,\,10\\ b &amp; 10,\,2 &amp; 0,\,0\end{array}$$<p>Player 1 (rows) best responds to $a$ with $b$, and to $b$ with $a$; so does player 2. The Nash equilibria in pure strategies are $(a,b)$ and $(b,a)$. (There is also a mixed equilibrium in which each player plays $a$ with probability $\frac16$.)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  Now assume inequity aversion with $0\lt\beta\lt\alpha\lt 1$. Find the new payoffs and write the corresponding matrix.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>The diagonal has no inequity. Off the diagonal, the player with $10$ feels guilt and the player with $2$ feels envy, over a gap of $8$:</p>$$\begin{array}{c|cc} &amp; a &amp; b\\ \hline a &amp; 0,\,0 &amp; 2-8\alpha,\ 10-8\beta\\ b &amp; 10-8\beta,\ 2-8\alpha &amp; 0,\,0\end{array}$$
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 3</div>
+              <div class="flip-body">
+                  Find the best-response function of player 1, and all Nash equilibria of the new game.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 3</div>
+              <div class="flip-body">
+                  <p>Against $a$: $b$, since $10-8\beta\gt 0$. Against $b$: $a$ if $\alpha\lt\frac14$, $b$ if $\alpha\gt\frac14$, either if $\alpha=\frac14$. By symmetry, the same holds for player 2.</p><ul><li>$\alpha\lt\frac14$: $(a,b)$ and $(b,a)$.</li><li>$\alpha\gt\frac14$: $b$ is dominant, and $(b,b)$ is the only equilibrium.</li><li>$\alpha=\frac14$: $(a,b)$, $(b,a)$ and $(b,b)$.</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final SPRING 20, Question 4</p>
+    </div>
+  </section>
+  <!-- Problem 13: The Centipede Game -->
+  <section class="frame" id="practice-centipede">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Behavioral Game Theory</h2>
+      <p class="frame-subtitle">Problem 13: The Centipede Game</p>
+    </div>
+    <div class="frame-content">
+      <p>Players 1 and 2 alternate, starting with player 1. At each node the mover chooses S (stop) or C (continue):</p>$$\begin{array}{ccccccccccc} 1 &amp; \xrightarrow{\ C\ } &amp; 2 &amp; \xrightarrow{\ C\ } &amp; 1 &amp; \xrightarrow{\ C\ } &amp; 2 &amp; \xrightarrow{\ C\ } &amp; 1 &amp; \xrightarrow{\ C\ } &amp; (5,7)\\ \Big\downarrow{\scriptstyle S} &amp;&amp; \Big\downarrow{\scriptstyle S} &amp;&amp; \Big\downarrow{\scriptstyle S} &amp;&amp; \Big\downarrow{\scriptstyle S} &amp;&amp; \Big\downarrow{\scriptstyle S} &amp;&amp; \\ (2,0) &amp;&amp; (1,3) &amp;&amp; (4,2) &amp;&amp; (3,5) &amp;&amp; (6,4) &amp;&amp; \end{array}$$
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  Use backward induction to compute the subgame perfect Nash equilibrium.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <p>At the last node, player 1 stops: $6\gt 5$. Then player 2 stops: $5\gt 4$. Then player 1: $4\gt 3$; player 2: $3\gt 2$; player 1: $2\gt 1$. Every player stops at every node, and the game ends at once with $(2,0)$.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  Consider a level $k$ model in which level $0$ players always choose C. What is the strategy of a level $1$ individual as player 1? As player 2?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>Level 1 best responds to an opponent who always continues.</p><ul><li>As player 1: continue at the first two nodes and stop at the last, for $6$ (stopping earlier gives $2$ or $4$; continuing at the end gives $5$).</li><li>As player 2: always continue, for $7$ (stopping gives $3$ or $5$).</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 3</div>
+              <div class="flip-body">
+                  Assume inequity aversion with envy and guilt coefficients $\alpha=1/2$ and $\beta=3/4$. Rewrite the payoffs, and use backward induction to compute the subgame perfect Nash equilibrium of the new game.
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 3</div>
+              <div class="flip-body">
+                  <p>For payoffs $(x,y)$ with $x\gt y$: $\bigl(x-\beta(x-y),\ y-\alpha(x-y)\bigr)$; for $x\lt y$: $\bigl(x-\alpha(y-x),\ y-\beta(y-x)\bigr)$. Every gap here is $2$:</p>$$(2,0)\to(0.5,-1),\quad (1,3)\to(0,1.5),\quad (4,2)\to(2.5,1),$$$$(3,5)\to(2,3.5),\quad (6,4)\to(4.5,3),\quad (5,7)\to(4,5.5).$$<p>Backward induction: $4.5\gt 4$, $3.5\gt 3$, $2.5\gt 2$, $1.5\gt 1$, $0.5\gt 0$. Each mover still stops, and the equilibrium is unchanged.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final FALL 19, Question 4 (as numbered in the PDF)</p>
+    </div>
+  </section>
+  <!-- Problem 14: Level-k Reasoning -->
+  <section class="frame" id="practice-level-k">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Behavioral Game Theory</h2>
+      <p class="frame-subtitle">Problem 14: Level-$k$ Reasoning</p>
+    </div>
+    <div class="frame-content">
+      <p>Consider a two-player game in which players choose $x$ and $y$ in the interval $[0,1]$. Payoffs are $u_1(x,y)=x\cdot(1-x-y)$ and $u_2(x,y)=y\cdot(1-x-y)$. Assume that a level zero type (of player 1) always plays $x=\frac12$.</p>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 1</div>
+              <div class="flip-body">
+                  What will a level one type (of player 2) play?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 1</div>
+              <div class="flip-body">
+                  <p>She best responds to $x=\frac12$: maximize $y\left(\frac12-y\right)$, so $y=\frac14$.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card" role="button" tabindex="0">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="block">
+              <div class="block-title">Question 2</div>
+              <div class="flip-body">
+                  What will a level two type (of player 1) play?
+              </div>
+            </div>
+          </div>
+          <div class="flip-back" aria-hidden="true">
+            <div class="block">
+              <div class="block-title">Answer 2</div>
+              <div class="flip-body">
+                  <p>He best responds to $y=\frac14$: maximize $x\left(\frac34-x\right)$, so $x=\frac38$. (For comparison, the Nash equilibrium is $x=y=\frac13$.)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mp-cite">Final FALL 22, Question 3</p>
+    </div>
+  </section>
+
+  <section class="frame" id="practice-references">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">References</h2>
+    </div>
+    <div class="frame-content">
+      <ul class="mp-refs">
+        <li><a href="https://uncch.instructure.com/courses/128467/files/17818517">ECON 490, Final Examination, Spring 2019.</a></li>
+        <li><a href="https://uncch.instructure.com/courses/128467/files/17818518">ECON 490, Final Examination, Fall 2019.</a></li>
+        <li><a href="https://uncch.instructure.com/courses/128467/files/17818520">ECON 490, Final Examination, Spring 2020.</a></li>
+        <li><a href="https://uncch.instructure.com/courses/128467/files/17818521">ECON 416, Final Examination, Fall 2020.</a></li>
+        <li><a href="https://uncch.instructure.com/courses/128467/files/17818523">ECON 416, Final Examination, Fall 2022.</a></li>
+        <li>Thaler, Richard H. (1999). &ldquo;Mental Accounting Matters.&rdquo; <em>Journal of Behavioral Decision Making</em> 12 (3): 183&ndash;206.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Nav -->
+  <div style="max-width: var(--frame-max-width); margin: 0.5rem auto; padding: 0 0.5rem; display: flex; justify-content: space-between; font-size: 0.55rem;">
+    <a href="behavioral-games.html" style="color: var(--crane-blue); text-decoration: none;">&larr; Behavioral Game Theory</a>
+    <a href="problem-sets-answer-key.html" style="color: var(--crane-blue); text-decoration: none;">Problem Sets&rsquo; Answer Key &rarr;</a>
+  </div>
+
+  <!-- KaTeX (katex-macros.js renders the page on load) -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script src="js/katex-macros.js"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="js/scroll-animations.js"></script>
+
+  <script>
+    // Flip cards: toggle .flipped on click (or Enter/Space), and size the card to
+    // the visible face; refresh ScrollTrigger once the height has settled, since
+    // everything below the card moves. Links inside a card navigate without flipping it.
+    document.querySelectorAll('.flip-card').forEach(card => {
+      const inner = card.querySelector('.flip-inner');
+      const front = card.querySelector('.flip-front');
+      const back = card.querySelector('.flip-back');
+      const fit = () => {
+        const face = card.classList.contains('flipped') ? back : front;
+        inner.style.height = face.offsetHeight + 'px';
+      };
+      const flip = () => {
+        const flipped = card.classList.toggle('flipped');
+        front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+        back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+        fit();
+      };
+      card.addEventListener('click', e => { if (!e.target.closest('a')) flip(); });
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+      });
+      inner.addEventListener('transitionend', e => {
+        if (e.propertyName === 'height') ScrollTrigger.refresh();
+      });
+      new ResizeObserver(fit).observe(front);
+      new ResizeObserver(fit).observe(back);
+      fit();
+    });
+  </script>
+
+</body>
+</html>
