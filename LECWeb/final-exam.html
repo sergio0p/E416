@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="nav-prev" content="limitations.html">
+  <meta name="nav-next" content="final-practice.html">
+  <title>Final Exam | ECON 416</title>
+
+  <!-- KaTeX CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/beamer-theme.css">
+  <style>
+    /* Coverage accordion, styled as the one in E510 financial-markets.html (amber
+       border, pale amber header), built on <details> so the page needs no Bootstrap.
+       Each chapter opens and closes on its own. */
+    .coverage-accordion details {
+      border: 1px solid #f9a825;
+      border-radius: 4px;
+      margin-bottom: 0.4rem;
+    }
+    .coverage-accordion summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff8e1;
+      color: #000000;
+      font-size: 0.95em;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .coverage-accordion summary::-webkit-details-marker { display: none; }
+    .coverage-accordion summary::after {
+      content: "";
+      flex: none;
+      width: 0.45em;
+      height: 0.45em;
+      margin-left: 1rem;
+      border-right: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+      transform: rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+    .coverage-accordion details[open] summary {
+      border-bottom: 1px solid #f9a825;
+      border-radius: 4px 4px 0 0;
+    }
+    .coverage-accordion details[open] summary::after { transform: rotate(-135deg); }
+    .coverage-accordion .accordion-body {
+      background: #ffffff;
+      color: #000000;
+      font-size: 0.95em;
+      padding: 0.6rem 1rem;
+    }
+    .coverage-accordion .accordion-body ul { margin-bottom: 0; }
+  </style>
+
+    <!-- Google Analytics -->
+    <script async src="/E416/js/ga.js"></script>
+</head>
+<body>
+
+  <!-- Section Header -->
+  <section class="section-header" id="final-exam">
+    <div class="section-title-box">
+      <h1>Final Exam</h1>
+    </div>
+
+    <!-- Table of Contents: in-page anchors to each frame's id (blue = default link color) -->
+    <nav style="margin-top: 2rem; text-align: left; background: #eee; padding: 1rem; border-radius: 8px; font-size: 0.9rem;">
+      <a href="#coverage" style="margin-left: 1rem;">1. Coverage</a>
+    </nav>
+  </section>
+
+  <!-- Frame 1: Coverage -->
+  <section class="frame" id="coverage">
+    <div class="frame-title-bar">
+      <h2 class="frame-title">Coverage</h2>
+    </div>
+    <div class="frame-content">
+      <div class="coverage-accordion" id="coverage-accordion">
+
+        <!-- Economic Rationality -->
+        <details id="cov-rationality">
+          <summary>Economic Rationality</summary>
+          <div class="accordion-body">
+            <ul>
+              <li>The standard assumptions: ability to rank, coherence, more is better, and continuity <a href="preferences.html#standard-assumptions">(link)</a></li>
+              <li>Indifference; exogenous, stable, and invariant preferences <a href="preferences.html#remarks">(link)</a></li>
+              <li>What economic rationality does not require <a href="preferences.html#quiz-0">(link)</a></li>
+              <li>Pitfalls of our textbook <a href="preferences.html#textbook-pitfalls">(link)</a></li>
+              <li>Limitations of the standard model <a href="preferences.html#limitations">(link)</a></li>
+              <li>Utility functions <a href="preferences.html#utility-functions">(link)</a></li>
+              <li>Representation theorems <a href="preferences.html#representation">(link)</a></li>
+              <li>Wanting versus choosing <a href="preferences.html#rationality">(link)</a></li>
+              <li>Behavioral rules <a href="preferences.html#behavioral-rules">(link)</a></li>
+              <li>Descriptive and normative benchmarks <a href="preferences.html#benchmarks">(link)</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Behavioral Choice Under Certainty -->
+        <details id="cov-certainty">
+          <summary>Behavioral Choice Under Certainty</summary>
+          <div class="accordion-body">
+            <ul>
+              <li>Opportunity costs <a href="behavioral-choice-certainty.html#decision-making">(link)</a></li>
+              <li>Reference points <a href="behavioral-choice-certainty.html#reference-points">(link)</a></li>
+              <li>A reference-dependent preferences model: Kőszegi &amp; Rabin (2006) <a href="behavioral-choice-certainty.html#kr-model">(link)</a></li>
+              <li>The loss-gain utility and loss aversion <a href="behavioral-choice-certainty.html#loss-gain">(link)</a></li>
+              <li>The endowment effect: WTA versus WTP <a href="behavioral-choice-certainty.html#endowment-effect">(link)</a></li>
+              <li>Sellers, choosers, and buyers <a href="behavioral-choice-certainty.html#endowment-choosers">(link)</a></li>
+              <li>The endowment effect and loss aversion <a href="behavioral-choice-certainty.html#endowment-kr">(link)</a></li>
+              <li>Reference points in capuchin monkeys <a href="behavioral-choice-certainty.html#capuchin-reference">(link)</a></li>
+              <li>Optimal basket choice with reference-dependent preferences <a href="behavioral-choice-certainty.html#numerical-example-cont">(link)</a></li>
+              <li>A numerical example: the traditional and the reference-dependent consumer <a href="behavioral-choice-certainty.html#numerical-example">(link)</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Brain Biology -->
+        <details id="cov-brain">
+          <summary>Brain Biology</summary>
+          <div class="accordion-body">
+            <ul>
+              <li>Dopamine and rewards <a href="brain-biology.html#dopamine">(link)</a></li>
+              <li>Habituation and the relative size of rewards <a href="brain-biology.html#dopamine-2">(link)</a></li>
+              <li>The dopamine system is bidirectional <a href="brain-biology.html#dopamine-3">(link)</a></li>
+              <li>The amygdala&rsquo;s sensory shortcut <a href="brain-biology.html#amygdala">(link)</a></li>
+              <li>The somatic marker hypothesis and the Iowa Gambling Task <a href="brain-biology.html#somatic-markers">(link)</a></li>
+              <li>Heuristics and biases: anchoring and adjustment, representativeness, availability, and affect <a href="brain-biology.html#heuristics-biases">(link)</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Choice Under Uncertainty -->
+        <details id="cov-uncertainty">
+          <summary>Choice Under Uncertainty</summary>
+          <div class="accordion-body">
+            <ul>
+              <li>Composition of lotteries <a href="choice-under-uncertainty.html#composition-of-lotteries">(link)</a></li>
+              <li>Risk attitudes that depend on the wealth level: buying insurance and lottery tickets <a href="choice-under-uncertainty.html#risk-loving-and-risk-averse-individuals">(link)</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Behavioral Choice Under Risk -->
+        <details id="cov-risk">
+          <summary>Behavioral Choice Under Risk</summary>
+          <div class="accordion-body">
+            <ul>
+              <li>The utility of a prospect under Prospect Theory <a href="behavioral-choice-risk.html#prospect-theory-intro">(link)</a></li>
+              <li>Commonly used value and probability weighting functions: the parameters $\alpha$, $\lambda$, and $\gamma$ <a href="behavioral-choice-risk.html#prospect-theory-functions">(link)</a></li>
+              <li>The point $\hat p$ where decision weights equal probabilities <a href="behavioral-choice-risk.html#prospect-theory-weights">(link)</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Tversky & Kahneman (1981) -->
+        <details id="cov-tk1981">
+          <summary>Tversky &amp; Kahneman (1981)</summary>
+          <div class="accordion-body">
+            <ul>
+              <li>The Asian disease: framing of outcomes <a href="kahneman-tversky-1981.html#asian-disease">(link)</a></li>
+              <li>Concurrent decisions: framing of acts <a href="kahneman-tversky-1981.html#concurrent-decisions">(link)</a></li>
+              <li>Certainty and pseudocertainty: framing of contingencies <a href="kahneman-tversky-1981.html#pseudocertainty">(link)</a></li>
+              <li>The epidemic: certainty and pseudocertainty with losses <a href="kahneman-tversky-1981.html#epidemic">(link)</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Mental Accounting -->
+        <details id="cov-accounting">
+          <summary>Mental Accounting</summary>
+          <div class="accordion-body">
+            <ul>
+              <li>Thaler&rsquo;s examples: insurance against small annoyances, a vacation in Switzerland, and the king-size quilt <a href="mental-accounting.html#small-annoyances">(link)</a></li>
+              <li>The three components of mental accounting <a href="mental-accounting.html#three-components">(link)</a></li>
+              <li>The jacket and calculator examples <a href="mental-accounting.html#jacket-calculator">(link)</a></li>
+              <li>Hedonic editing: segregate gains, integrate losses, and integrate smaller losses with larger gains <a href="mental-accounting.html#hedonic-editing">(link)</a></li>
+              <li>Temporal spacing <a href="mental-accounting.html#temporal-spacing">(link)</a></li>
+              <li>Temporal separation: Ariely &amp; Zauberman (2000) <a href="mental-accounting.html#temporal-separation">(link)</a></li>
+              <li>Transaction utility, opening and closing accounts, decoupling, budgeting, and bracketing <a href="mental-accounting.html#accounting-topics">(link)</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Intertemporal Choice -->
+        <details id="cov-intertemporal">
+          <summary>Intertemporal Choice</summary>
+          <div class="accordion-body">
+            <ul>
+              <li>The discount factor as the probability of survival <a href="inter-temporal-choice.html#dem-utility">(link)</a></li>
+              <li>General models of discounting <a href="inter-temporal-choice.html#general-discounting">(link)</a></li>
+              <li>Hyperbolic discounting <a href="inter-temporal-choice.html#hyperbolic">(link)</a></li>
+              <li>Dynamic consistency <a href="inter-temporal-choice.html#dynamic-consistency">(link)</a></li>
+              <li>The naive approach and the strategic approach, with and without commitment <a href="inter-temporal-choice.html#dynamic-consistency-reactions">(link)</a></li>
+              <li>A learning-by-doing exercise <a href="inter-temporal-choice.html#lbd-setup">(link)</a></li>
+              <li>Procrastination: the movie schedule <a href="inter-temporal-choice.html#procrastination-movies">(link)</a></li>
+              <li>Procrastination: the exponential, sophisticated, and naive agents <a href="inter-temporal-choice.html#procrastination">(link)</a></li>
+              <li>The general discount function $D(t)=\prod_{k=1}^{t}\delta_k$ <a href="inter-temporal-choice.html#rubinstein-2003">(link)</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Behavioral Game Theory -->
+        <details id="cov-games">
+          <summary>Behavioral Game Theory</summary>
+          <div class="accordion-body">
+            <ul>
+              <li>Static games, best responses, and Nash equilibrium <a href="behavioral-games.html#game-theory-review">(link)</a></li>
+              <li>The Stag Hunt <a href="behavioral-games.html#br-nash-example">(link)</a></li>
+              <li>The Prisoners&rsquo; Dilemma <a href="behavioral-games.html#prisoners-dilemma">(link)</a></li>
+              <li>Golden Balls <a href="behavioral-games.html#golden-balls">(link)</a></li>
+              <li>Nash equilibrium of games with a continuum of actions <a href="behavioral-games.html#nash-continuum">(link)</a></li>
+              <li>Dynamic games and subgame perfect Nash equilibrium <a href="behavioral-games.html#dynamic-games">(link)</a></li>
+              <li>A two-stage game with a continuum of actions <a href="behavioral-games.html#two-stage">(link)</a></li>
+              <li>Public good contribution <a href="behavioral-games.html#public-good">(link)</a></li>
+              <li>The ultimatum game <a href="behavioral-games.html#ultimatum">(link)</a></li>
+              <li>The dictator game <a href="behavioral-games.html#dictatorship">(link)</a></li>
+              <li>The ultimatum game across cultures <a href="behavioral-games.html#ultimatum-cultures">(link)</a></li>
+              <li>Social preferences <a href="behavioral-games.html#social-preferences">(link)</a></li>
+              <li>Inequity aversion: Fehr &amp; Schmidt (1999) <a href="behavioral-games.html#inequity-aversion">(link)</a></li>
+              <li>The ultimatum game under social preferences <a href="behavioral-games.html#ultimatum-social">(link)</a></li>
+              <li>The dictator game with social preferences <a href="behavioral-games.html#dictatorship-social">(link)</a></li>
+              <li>Iterative deletion of dominated actions <a href="behavioral-games.html#iterative-deletion">(link)</a></li>
+              <li>Level $k$ reasoning <a href="behavioral-games.html#level-k">(link)</a></li>
+            </ul>
+          </div>
+        </details>
+
+      </div><!-- end accordion -->
+    </div>
+  </section>
+
+  <!-- Nav -->
+  <div style="max-width: var(--frame-max-width); margin: 0.5rem auto; padding: 0 0.5rem; display: flex; justify-content: space-between; font-size: 0.55rem;">
+    <a href="limitations.html" style="color: var(--crane-blue); text-decoration: none;">&larr; Limitations of Behavioral Economics</a>
+    <a href="final-practice.html" style="color: var(--crane-blue); text-decoration: none;">Final Practice &rarr;</a>
+  </div>
+
+  <!-- KaTeX (katex-macros.js renders the page on load) -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script src="js/katex-macros.js"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="js/scroll-animations.js"></script>
+
+  <script>
+    // Opening or closing a chapter moves everything below it.
+    document.querySelectorAll('#coverage-accordion details').forEach(item => {
+      item.addEventListener('toggle', () => ScrollTrigger.refresh());
+    });
+  </script>
+
+</body>
+</html>
