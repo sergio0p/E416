@@ -205,8 +205,10 @@
   </section>
 
   <!-- Frame: Discounting widget. Pick a model from the menu (refresh to pick again);
-       the graph shows, seen from period t, the utility of 1000 paid in period 99 (red)
-       and of 2000 paid in period 100 (blue). Purple marks where the two coincide. The
+       the graph shows, seen from period t, the utility of 1000 paid in period 70 (red)
+       and of 2000 paid in period 100 (blue). The 30-period gap keeps a hyperbolic
+       crossing high on the graph: with a one-period gap, a crossing k periods before
+       the payment sits below 1000 * 2^-k. Purple marks where the two coincide. The
        menu, legend and sliders sit to the right of the graph. -->
   <section class="frame" id="discounting-widget">
     <div class="frame-title-bar">
@@ -214,7 +216,7 @@
     </div>
     <div class="frame-content">
       <div class="dw-layout">
-        <svg id="dw-graph" class="dw-graph" role="img" aria-label="Utility in period t of 1000 paid in period 99 (red) and of 2000 paid in period 100 (blue), for the chosen discounting model"></svg>
+        <svg id="dw-graph" class="dw-graph" role="img" aria-label="Utility in period t of 1000 paid in period 70 (red) and of 2000 paid in period 100 (blue), for the chosen discounting model"></svg>
         <div class="dw-side">
           <div class="dw-menu" id="dw-menu">
             <button type="button" data-model="exp">Exponential Discounting (standard model)</button>
@@ -223,18 +225,18 @@
           </div>
           <p class="dw-refresh" id="dw-refresh" hidden>Refresh the page to choose another model.</p>
           <div class="dw-legend" id="dw-legend" hidden>
-            <span><span class="dw-swatch" style="background: #dc322f;"></span>$1000$ paid in period $99$</span>
+            <span><span class="dw-swatch" style="background: #dc322f;"></span>$1000$ paid in period $70$</span>
             <span><span class="dw-swatch" style="background: #268bd2;"></span>$2000$ paid in period $100$</span>
             <span id="dw-legend-both" hidden><span class="dw-swatch" style="background: #8e44ad;"></span>the two coincide</span>
           </div>
           <div class="dw-controls">
             <label class="dw-slider" data-models="bd" hidden><span class="dw-name">$\beta$</span> <input type="range" id="dw-beta" min="0.01" max="1" step="0.01" value="0.5"> <output for="dw-beta" id="dw-beta-out">0.50</output></label>
-            <label class="dw-slider" data-models="hyp" hidden><span class="dw-name">$\alpha$</span> <input type="range" id="dw-alpha" min="-3" max="-0.48" step="0.005" value="-1"> <output for="dw-alpha" id="dw-alpha-out">0.10</output></label>
-            <label class="dw-slider" data-models="exp bd hyp" hidden><span class="dw-name">$\delta$</span> <input type="range" id="dw-delta" min="0.01" max="1" step="0.01" value="0.5"> <output for="dw-delta" id="dw-delta-out">0.50</output></label>
-            <span class="dw-slider" data-models="hyp" hidden>$\gamma=-\ln\delta=$ <output id="dw-gamma-out">0.69</output></span>
+            <label class="dw-slider" data-models="hyp" hidden><span class="dw-name">$\alpha$</span> <input type="range" id="dw-alpha" min="-3" max="0" step="0.005" value="-1.525"> <output for="dw-alpha" id="dw-alpha-out">0.030</output></label>
+            <label class="dw-slider" data-models="exp bd hyp" hidden><span class="dw-name">$\delta$</span> <input type="range" id="dw-delta" min="0.8" max="1" step="0.001" value="0.99"> <output for="dw-delta" id="dw-delta-out">0.990</output></label>
+            <span class="dw-slider" data-models="hyp" hidden>$\gamma=-\ln\delta=$ <output id="dw-gamma-out">0.010</output></span>
             <div class="dw-slider" data-models="exp bd hyp" hidden><span class="dw-name">$t$</span>
-              <div class="dw-dual" id="dw-dual"><div class="dw-dual-fill"></div><input type="range" id="dw-tmin" min="0" max="99" step="1" value="0" aria-label="first period shown"><input type="range" id="dw-tmax" min="0" max="99" step="1" value="99" aria-label="last period shown"></div>
-              <output class="dw-range" id="dw-range-out">0–99</output>
+              <div class="dw-dual" id="dw-dual"><div class="dw-dual-fill"></div><input type="range" id="dw-tmin" min="0" max="70" step="1" value="0" aria-label="first period shown"><input type="range" id="dw-tmax" min="0" max="70" step="1" value="70" aria-label="last period shown"></div>
+              <output class="dw-range" id="dw-range-out">0–70</output>
             </div>
           </div>
         </div>
@@ -762,8 +764,8 @@
     });
   </script>
 
-  <!-- Discounting widget: seen from period t, red is 1000 D(99 - t) and blue is
-       2000 D(100 - t), shown on [t_min, t_max] with t_max at most 99 (after 99 red is
+  <!-- Discounting widget: seen from period t, red is 1000 D(70 - t) and blue is
+       2000 D(100 - t), shown on [t_min, t_max] with t_max at most 70 (after 70 red is
        already paid and there is nothing to compare), for the discount function D(k)
        chosen in the menu. -->
   <script type="module">
@@ -775,6 +777,18 @@
     // paths and nodes are y-down, hence the negated heights.
     const GREY = '#586e75', RED = '#dc322f', BLUE = '#268bd2', PURPLE = '#8e44ad';
     const W = 500, H = 300;
+    // Red pays 1000 in period T1, blue 2000 in period T2. Exponential discounting
+    // makes the two coincide at delta = 2^(-1/30); the delta slider's step 0.977
+    // stands for that value, so the coincidence can be reached.
+    const T1 = 70, T2 = 100, DELTA_EVEN = 2 ** (-1 / (T2 - T1));
+    // Starting values when a model is chosen: exponential and beta-delta at delta =
+    // 0.99 (blue above red until red is paid); hyperbolic at delta = 0.95, alpha =
+    // 0.03, where the curves cross near t = 43.
+    const DEFAULTS = {
+      exp: { delta: 0.99 },
+      bd: { beta: 0.5, delta: 0.99 },
+      hyp: { alpha: Math.log10(0.03), delta: 0.95 },
+    };
     // g(k) is D(k) for k > 0, continued to k = 0. For beta-delta, g(0) = beta while
     // D(0) = 1: the curve jumps when its payment arrives (open dot = limit, filled
     // dot = value).
@@ -838,21 +852,21 @@
       return items;
     };
 
-    // Samples of both curves on [t0, t1] (t1 <= 99), the stretches where they coincide,
-    // red's payment dot when 99 is in range, and the lowest and highest utility.
+    // Samples of both curves on [t0, t1] (t1 <= T1), the stretches where they coincide,
+    // red's payment dot when T1 is in range, and the lowest and highest utility.
     const series = (g, t0, t1) => {
-      const red = t => 1000 * g(99 - t), blue = t => 2000 * g(100 - t);
+      const red = t => 1000 * g(T1 - t), blue = t => 2000 * g(T2 - t);
       const tb = Array.from({ length: 1001 }, (_, i) => t0 + (t1 - t0) * i / 1000);
       const runs = [];
       let run = [];
       const flush = () => { if (run.length > 1) runs.push(run); run = []; };
       tb.forEach(t => { if (close(red(t), blue(t))) run.push(t); else flush(); });
       flush();
-      const atRed = u => close(u, blue(99)) ? PURPLE : RED;
+      const atRed = u => close(u, blue(T1)) ? PURPLE : RED;
       const dots = [], jump = Math.abs(g(0) - 1) > 1e-12;
-      if (t1 >= 99) {
-        if (jump) dots.push({ t: 99, u: 1000 * g(0), color: atRed(1000 * g(0)), open: true });
-        dots.push({ t: 99, u: 1000, color: atRed(1000) });
+      if (t1 >= T1) {
+        if (jump) dots.push({ t: T1, u: 1000 * g(0), color: atRed(1000 * g(0)), open: true });
+        dots.push({ t: T1, u: 1000, color: atRed(1000) });
       }
       const us = [...tb.map(red), ...tb.map(blue), ...dots.map(d => d.u)];
       return { red, blue, tb, runs, dots, lo: Math.min(...us), hi: Math.max(...us) };
@@ -875,17 +889,19 @@
 
     const redraw = () => {
       pending = false;
-      let v = { t0: 0, t1: 99, y0: 0, y1: 2000, ys: 500 }, s = null;
+      let v = { t0: 0, t1: T1, y0: 0, y1: 2000, ys: 500 }, s = null;
       if (model) {
         const p = Object.fromEntries(ids.map(k => [k, +inputs[k].value]));
-        // The alpha slider is log10(alpha), from 0.001 to 0.33; alpha keeps two
+        // The alpha slider is log10(alpha), from 0.001 to 1; alpha keeps two
         // significant digits so the readout is the value used.
         p.alpha = +(10 ** p.alpha).toPrecision(2);
-        params.forEach(k => { outputs[k].textContent = k === 'alpha' ? p[k].toPrecision(2) : p[k].toFixed(2); });
-        gammaOut.textContent = (-Math.log(p.delta)).toFixed(2);
+        const readout = { alpha: p.alpha.toPrecision(2), beta: p.beta.toFixed(2), delta: p.delta.toFixed(3) };
+        if (readout.delta === DELTA_EVEN.toFixed(3)) p.delta = DELTA_EVEN;
+        params.forEach(k => { outputs[k].textContent = readout[k]; });
+        gammaOut.textContent = (-Math.log(p.delta)).toFixed(3);
         rangeOut.textContent = `${p.tmin}–${p.tmax}`;
-        dual.style.setProperty('--lo', p.tmin / 99);
-        dual.style.setProperty('--hi', p.tmax / 99);
+        dual.style.setProperty('--lo', p.tmin / T1);
+        dual.style.setProperty('--hi', p.tmax / T1);
         s = series(MODELS[model](p), p.tmin, p.tmax);
         const ys = niceStep(s.hi - s.lo || Math.abs(s.hi) || 1, 5);
         v = { t0: p.tmin, t1: p.tmax, ys, y0: Math.floor(s.lo / ys + 1e-9) * ys, y1: Math.ceil(s.hi / ys - 1e-9) * ys };
@@ -916,6 +932,7 @@
       const button = e.target.closest('button[data-model]');
       if (!button || model) return;
       model = button.dataset.model;
+      Object.entries(DEFAULTS[model]).forEach(([k, val]) => { inputs[k].value = val; });
       menu.querySelectorAll('button').forEach(b => { b.hidden = b !== button; });
       button.disabled = true;
       document.getElementById('dw-refresh').hidden = false;
@@ -933,7 +950,7 @@
       if (+tmin.value >= +tmax.value) {
         if (moved === tmin) tmin.value = +tmax.value - 1; else tmax.value = +tmin.value + 1;
       }
-      tmin.style.zIndex = +tmin.value >= 50 ? 2 : 1;
+      tmin.style.zIndex = +tmin.value >= T1 / 2 ? 2 : 1;
     };
     Object.values(inputs).forEach(input => input.addEventListener('input', () => {
       if (input === inputs.tmin || input === inputs.tmax) keepOrder(input);
